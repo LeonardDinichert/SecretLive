@@ -2,7 +2,7 @@
 
 Local OBS Studio plugin for streamers. Add a filter to a camera, a microphone, or both. When the desktop reports a focused password field, the selected picture turns black and the selected audio goes silent. The rest of the scene keeps playing.
 
-**Local alpha. Do not rely on it for a live login.** The Mac bundle and synthetic recordings passed the [tests](docs/TESTS.md). Real OBS, accessible password controls and device timing still require validation. No distribution has been published.
+**Public alpha.** An initial local test with OBS on macOS worked. Windows and Linux desktop testing and first-keystroke timing checks are still pending. [Review the test evidence](docs/TESTS.md) and rehearse offline with dummy input before using this plugin.
 
 ## Set up a private test
 

@@ -1,6 +1,6 @@
 # SecretLive · Alpha verification
 
-**Release decision: keep local.** The tests validate scheduling and filter logic. A third-party streaming application has not yet loaded the plugin in this environment.
+**Public alpha.** The developer reported a successful local OBS test on macOS on 21 December 2026. The exact configuration and recording were not independently reviewed.
 
 ## Results on the development Mac
 
@@ -12,7 +12,7 @@
 | Three simulated OBS sessions | All three modes passed. FFmpeg decoded 900 frames and 864,000 mono samples in total. Protected signals were absent and unprotected signals were retained. |
 | Linux detector | C++ syntax checked with GNOME AT-SPI constants and GLib headers on macOS. Linux linking and a working accessibility bus remain unverified. |
 | Windows | Source and build script prepared. No Windows compiler or desktop test run. |
-| Live OBS, positive OS focus, microphone, camera, driver and GPU timing | Pending on all systems. The Mac lacked OBS and the test process lacked Accessibility permission. |
+| Live OBS, positive OS focus, microphone, camera, driver and GPU timing | Initial macOS smoke test reported successful. Independent timing measurements and full platform coverage remain pending. |
 
 The generated **Review.html** in the local build/test directory reads values embedded from the decoded recordings. Select a mode and move the time slider. The three lossless MKV files in the same folder contain gray test frames and synthetic tones. The unprotected test channel deliberately includes a bright frame or a louder tone. Keep playback volume low.
 
@@ -42,4 +42,4 @@ Use an offline recording with dummy letters. Never demonstrate this test with a 
 5. Test the manual cut before an unsupported prompt. Return to automatic mode while a recognized password field is still active. Output must remain cut. Restart OBS and verify the filters are loaded again.
 6. Run a 30-minute recording under realistic load. Measure added latency, A/V drift, dropped frames, CPU and GPU use, and clean shutdown. Check source resize, reconnect and scene collection changes.
 
-Block release for any exposed marker on a protected channel, unintended changes to other sources, crash, unaudited native build or unsupported protection claim. Choose the distribution license and review third-party obligations before publishing.
+Block a stable release for any exposed marker on a protected channel, unintended changes to other sources, crash, unaudited native build or unsupported protection claim. Review licensing before distributing binaries.

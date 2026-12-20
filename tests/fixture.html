@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SecretLive · Offline focus test</title>
+<style>
+*{box-sizing:border-box}body{background:#111824;color:#e2e8f4;font:18px/1.55 system-ui;margin:8vh auto;padding:0 24px;max-width:640px}
+h1{font-size:36px;margin:.4em 0}strong{color:#91dcc8}label{display:block;margin:24px 0}
+input,button{background:#1a2639;color:inherit;font:inherit;border:1px solid #657389;border-radius:8px;padding:12px}
+input{width:100%;display:block;margin:6px 0}input:focus,button:focus{outline:3px solid #91dcc8}
+small{color:#a5b4ca}button{cursor:pointer}
+</style>
+<main>
+<strong>SecretLive / Offline test</strong>
+<h1>Check the cut before going live</h1>
+<p>Record locally with a second, unprotected scene element visible. Use dummy input only. Never enter real credentials here.</p>
+<label>1. Ordinary field · expect normal output<input autocomplete="off" placeholder="Start here"></label>
+<label>2. Password field · expect a cut<input type="password" autocomplete="new-password" id="secret" placeholder="Type a few dummy letters"></label>
+<button type="button" onclick="document.getElementById('secret').value=''">3. Clear and leave the field</button>
+<p><small>Check the recording for the first and last tap. The second scene element should remain visible. This page has no form, network access or storage.</small></p>
+</main>
+</html>

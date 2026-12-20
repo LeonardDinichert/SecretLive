@@ -1,0 +1,46 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libobs-dev libglib2.0-dev libatspi2.0-dev ffmpeg
+          bash scripts/build-linux.sh
+      - if: runner.os == 'macOS'
+        run: |
+          command -v ffmpeg || brew install ffmpeg
+          bash scripts/build-macos.sh
+      - run: bash scripts/test.sh
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with the x64 OBS import library and run core tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          $url = 'https://github.com/obsproject/obs-studio/releases/download/32.0.3/OBS-Studio-32.0.3-Windows-x64.zip'
+          Invoke-WebRequest -Uri $url -OutFile obs.zip
+          if ((Get-FileHash obs.zip).Hash -ne '7DBAAFE4FF9ACBEAB688035D6A8071E39C09D1A86F3AA3E300E74EEC09E4B502') { throw 'OBS archive mismatch' }
+          Expand-Archive -Path obs.zip -DestinationPath obs-sdk
+          $dll = Get-ChildItem obs-sdk -Recurse -Filter obs.dll | Select-Object -First 1
+          ./scripts/build-windows.ps1 -ObsDll $dll.FullName
+          cl.exe /std:c++17 /EHsc tests\core.cpp /Fe:core.exe
+          if ($LASTEXITCODE) { throw 'Test compilation failed' }
+          ./core.exe

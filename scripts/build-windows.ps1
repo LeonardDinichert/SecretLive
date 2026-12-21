@@ -17,10 +17,12 @@ if (!$Headers) {
     }
 }
 # Use the exports of the installed OBS build to produce an import library.
-$names = dumpbin /nologo /exports "$ObsDll" | ForEach-Object {
-    if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+([A-Za-z_]\w*)\s*$') { $Matches[1] }
+$names = dumpbin.exe /nologo /exports "$ObsDll" | ForEach-Object {
+    if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+((?:obs_|gs_|audio_output_)\w*)\b') { $Matches[1] }
 }
-if ($names -notcontains 'obs_register_source_s') { throw 'Could not read OBS exports' }
+if ($LASTEXITCODE -or $names -notcontains 'obs_register_source_s') {
+    throw "Could not read OBS exports from $ObsDll. Found $($names.Count) matching symbols."
+}
 @('LIBRARY obs.dll', 'EXPORTS') + $names | Set-Content -Encoding ascii build\obs.def
 lib.exe /nologo /def:build\obs.def /out:build\obs.lib /machine:x64
 if ($LASTEXITCODE) { throw 'Could not build import library' }

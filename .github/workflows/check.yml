@@ -23,6 +23,14 @@ jobs:
           command -v ffmpeg || brew install ffmpeg
           bash scripts/build-macos.sh
       - run: bash scripts/test.sh
+      - if: runner.os == 'macOS'
+        run: bash scripts/package-macos.sh
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SecretLive-macOS-alpha
+          path: build/packages/SecretLive-macOS.zip
+          if-no-files-found: error
   windows:
     runs-on: windows-2022
     steps:

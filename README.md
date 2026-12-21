@@ -1,8 +1,10 @@
 # SecretLive
 
-Local OBS Studio plugin for streamers. Add a filter to a camera, a microphone, or both. When the desktop reports a focused password field, the selected picture turns black and the selected audio goes silent. The rest of the scene keeps playing.
+<img src="assets/secretlive-logo.svg" alt="SecretLive shield and camera logo" width="92">
 
-**Public alpha.** An initial local test with OBS on macOS worked. Windows and Linux desktop testing and first-keystroke timing checks are still pending. [Review the test evidence](docs/TESTS.md) and rehearse offline with dummy input before using this plugin.
+Free local OBS Studio plugin for streamers. Add a filter to a camera, a microphone, or both. When the desktop reports a focused password field, the selected picture turns black and the selected audio goes silent. The rest of the scene keeps playing.
+
+**Public alpha.** This third-party plugin was developed largely with AI coding assistance and is not affiliated with the OBS Project.  An initial local test with OBS on macOS worked. Windows and Linux desktop testing and first-keystroke timing checks are still pending. [Review the test evidence](docs/TESTS.md) and rehearse offline with dummy input before using this plugin.
 
 ## Set up a private test
 
@@ -24,7 +26,7 @@ The OBS eye switch bypasses a filter and exposes its source. Remove all SecretLi
 
 ### macOS 13+ · Intel and Apple silicon
 
-The local build is in `build/secretlive.plugin`. To rebuild, use Xcode Command Line Tools and run `bash scripts/build-macos.sh`. The script uses the local OBS header cache or fetches headers from OBS Studio tag 31.0.2. Set `OBS_HEADERS` to an existing libobs include directory for an offline build.
+A Mac build can be produced locally at `build/secretlive.plugin`. There is currently no published installer. To rebuild, use Xcode Command Line Tools and run `bash scripts/build-macos.sh`. The script uses the local OBS header cache or fetches headers from OBS Studio tag 31.0.2. Set `OBS_HEADERS` to an existing libobs include directory for an offline build.
 
 Copy the bundle into `~/Library/Application Support/obs-studio/plugins/` while OBS is closed. Create the folder if absent. The local build is ad hoc signed. It has no Developer ID or notarization. Under System Settings → Privacy & Security → Accessibility, permit OBS Studio to inspect focused controls. This grants broad access to OBS and all code running inside it. Only use trusted plugins. Relaunch OBS. If access is denied or revoked, expect a cut.
 

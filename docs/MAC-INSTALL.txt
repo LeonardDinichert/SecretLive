@@ -1,0 +1,24 @@
+SecretLive for OBS Studio — macOS alpha
+
+This is an early alpha. Use an offline recording and dummy input for testing.
+Not every password field is detected. Use a manual cut for sensitive tasks.
+
+Installation
+1. Quit OBS Studio completely.
+2. Copy secretlive.plugin into:
+   ~/Library/Application Support/obs-studio/plugins/
+3. Open OBS. Grant OBS Accessibility permission in macOS System Settings.
+4. Add SecretLive - Video as an Effect Filter on each camera to protect.
+   Add SecretLive - Audio to each microphone that can hear the keyboard.
+5. Record a private test with dummy input, then review the recording.
+
+This bundle is ad hoc signed, not signed with Developer ID or notarized.
+macOS may block it. No security settings are changed by this package.
+SecretLive is a third-party plugin, independent of the OBS Project.
+It was developed largely with AI coding assistance.
+
+Source, detailed setup, limitations and issue tracker:
+https://github.com/LeonardDinichert/SecretLive
+
+SecretLive is distributed under GPL version 2 or any later version.
+See the accompanying LICENSE file.

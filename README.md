@@ -57,3 +57,7 @@ Custom-rendered or mislabeled fields, games, terminal prompts, remote desktops, 
 For real credentials, keep hands and keyboard out of frame, use autofill or passkeys where available, and use a verified manual cut before starting. Treat the automatic feature as a backup.
 
 [Research notes](docs/RESEARCH.md) · [Test evidence and release criteria](docs/TESTS.md)
+
+## License
+
+SecretLive is licensed under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE). SPDX-License-Identifier: GPL-2.0-or-later.

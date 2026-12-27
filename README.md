@@ -2,7 +2,9 @@
 
 <img src="assets/secretlive-logo.svg" alt="SecretLive shield and camera logo" width="92">
 
-Free local OBS Studio plugin for streamers. Add a filter to a camera, a microphone, or both. When the desktop reports a focused password field, the selected picture turns black and the selected audio goes silent. The rest of the scene keeps playing.
+**[Download the free Mac alpha](https://github.com/LeonardDinichert/SecretLive/releases/tag/v0.1.0-alpha.1)** · macOS 13+ · Intel and Apple silicon · [Windows and Linux source builds](#build-and-install)
+
+Your game can stay live while your hand cam goes dark. SecretLive is a free, local OBS Studio plugin. Add a filter to a camera, a microphone, or both. When the desktop reports a focused password field, the selected picture turns black and the selected audio goes silent. The rest of the scene keeps playing.
 
 **Public alpha.** This third-party plugin was developed largely with AI coding assistance and is not affiliated with the OBS Project.  An initial local test with OBS on macOS worked. Windows and Linux desktop testing and first-keystroke timing checks are still pending. [Review the test evidence](docs/TESTS.md) and rehearse offline with dummy input before using this plugin.
 
@@ -12,7 +14,7 @@ Free local OBS Studio plugin for streamers. Add a filter to a camera, a micropho
 2. Add a webcam above a background source. Right-click the webcam, open Filters, and add **SecretLive - Video** under Effect Filters. Use SDR sources for this alpha.
 3. Open the microphone's Filters and add **SecretLive - Audio**. For a camera with embedded audio, add both filters to that source or route its microphone separately and filter that input. A second copy of a mic, a different camera, desktop loopback or an unfiltered screen capture can still leak information.
 4. Use the cut and automatic mode buttons in either filter to test all protected sources together. Click **Check current status** to refresh the snapshot. Check the OBS preview and mixer. If OBS lists the filter hotkeys under Settings → Hotkeys, assign separate shortcuts for cut and return to automatic mode.
-5. Open [the offline test page](tests/fixture.html). Record a local rehearsal with dummy letters. Follow the [acceptance checklist](docs/TESTS.md) for each app you plan to use. Check the recorded file before going live.
+5. Open `fixture.html` from the unzipped folder or your local `tests` directory. Record a local rehearsal with dummy letters. Follow the [acceptance checklist](docs/TESTS.md) for each app you plan to use. Check the recorded file before going live.
 
 | Desired effect | Filter to enable |
 | --- | --- |
@@ -26,7 +28,7 @@ The OBS eye switch bypasses a filter and exposes its source. Remove all SecretLi
 
 ### macOS 13+ · Intel and Apple silicon
 
-A Mac build can be produced locally at `build/secretlive.plugin`. There is currently no published installer. To rebuild, use Xcode Command Line Tools and run `bash scripts/build-macos.sh`. The script uses the local OBS header cache or fetches headers from OBS Studio tag 31.0.2. Set `OBS_HEADERS` to an existing libobs include directory for an offline build.
+Unzip `SecretLive-macOS.zip` and read `INSTALL.txt`. The included `fixture.html` is an offline test page. macOS may block this unnotarized build. To rebuild, use Xcode Command Line Tools and run `bash scripts/build-macos.sh`. The script uses the local OBS header cache or fetches headers from OBS Studio tag 31.0.2. Set `OBS_HEADERS` to an existing libobs include directory for an offline build.
 
 Copy the bundle into `~/Library/Application Support/obs-studio/plugins/` while OBS is closed. Create the folder if absent. The local build is ad hoc signed. It has no Developer ID or notarization. Under System Settings → Privacy & Security → Accessibility, permit OBS Studio to inspect focused controls. This grants broad access to OBS and all code running inside it. Only use trusted plugins. Relaunch OBS. If access is denied or revoked, expect a cut.
 

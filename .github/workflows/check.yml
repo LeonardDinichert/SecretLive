@@ -52,3 +52,44 @@ jobs:
           cl.exe /std:c++17 /EHsc tests\core.cpp /Fe:core.exe
           if ($LASTEXITCODE) { throw 'Test compilation failed' }
           ./core.exe
+  publish:
+    needs: [unix, windows]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'LeonardDinichert/SecretLive' && contains(github.event.head_commit.message, '[alpha-release]')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SecretLive-macOS-alpha
+          path: packages
+      - name: Publish and check the anonymous download
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.0-alpha.1
+          zip=SecretLive-macOS.zip
+          unzip -t "$zip"
+          sha256sum "$zip" | tee SHA256SUMS
+          cat > notes.md <<'NOTES'
+          **Free macOS alpha for OBS Studio.** Download SecretLive-macOS.zip below, unzip it and start with INSTALL.txt. Includes Intel and Apple silicon builds for macOS 13+ and a local test page.
+
+          Filter a camera, a mic or both. When macOS reports a password field, the filtered picture goes black and filtered audio goes silent. Other sources stay live.
+
+          **Rehearse offline with dummy input.** Detection can miss fields or the first tap. Filtered sources add about 200 ms of delay. Use a manual cut before sensitive tasks.
+
+          OBS needs Accessibility access. This third-party plugin is ad hoc signed and lacks Apple notarization, so macOS may block it. Developed largely with AI assistance. Windows and Linux are source builds only.
+
+          [Setup and limitations](https://github.com/LeonardDinichert/SecretLive#readme) · [Report a test result without secrets](https://github.com/LeonardDinichert/SecretLive/issues)
+          NOTES
+          gh release create "$tag" "$zip" SHA256SUMS --target "$GITHUB_SHA" --prerelease --title "SecretLive v0.1.0-alpha.1 for macOS" --notes-file notes.md
+          mkdir check
+          cd check
+          for asset in "$zip" SHA256SUMS; do
+            curl -fsSL --retry 5 --retry-all-errors -o "$asset" "https://github.com/$GH_REPO/releases/download/$tag/$asset"
+          done
+          cmp ../SHA256SUMS SHA256SUMS
+          sha256sum -c ../SHA256SUMS
